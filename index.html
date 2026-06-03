@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Маркетинговый отчёт — Сделки май–июнь 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface2: #1a1a26;
+    --border: #2a2a3d;
+    --accent: #7c3aed;
+    --accent2: #06d6a0;
+    --accent3: #f72585;
+    --accent4: #ffd166;
+    --text: #e8e8f0;
+    --muted: #7070a0;
+    --card-glow: rgba(124,58,237,0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .hero {
+    background: linear-gradient(135deg, #0a0a0f 0%, #1a0a2e 50%, #0a0a0f 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(124,58,237,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -50%;
+    left: 20%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(6,214,160,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 96px);
+    letter-spacing: 2px;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 12px;
+    font-weight: 400;
+  }
+  .hero-date {
+    display: inline-block;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 40px;
+    padding: 6px 18px;
+    font-size: 12px;
+    color: var(--accent4);
+    font-weight: 600;
+    margin-top: 20px;
+    letter-spacing: 1px;
+  }
+
+  /* LAYOUT */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  .section {
+    padding: 60px 0 40px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 2px;
+    color: #fff;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-title .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .section-desc {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 32px;
+    margin-left: 24px;
+  }
+
+  /* KPIS */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .kpi:hover { border-color: var(--accent); }
+  .kpi::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .kpi.v1::before { background: linear-gradient(90deg, var(--accent), transparent); }
+  .kpi.v2::before { background: linear-gradient(90deg, var(--accent2), transparent); }
+  .kpi.v3::before { background: linear-gradient(90deg, var(--accent3), transparent); }
+  .kpi.v4::before { background: linear-gradient(90deg, var(--accent4), transparent); }
+  .kpi-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .kpi-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 44px;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .kpi-value span { font-size: 20px; color: var(--muted); }
+  .kpi-note {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* BAR CHARTS */
+  .chart-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 28px 20px;
+    margin-bottom: 16px;
+  }
+  .chart-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .bar-label {
+    width: 90px;
+    font-size: 12px;
+    color: var(--text);
+    text-align: right;
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+  .bar-label.wide { width: 130px; }
+  .bar-track {
+    flex: 1;
+    background: var(--surface2);
+    border-radius: 4px;
+    height: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+    transition: width 1s ease;
+  }
+  .bar-meta {
+    width: 90px;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .bar-meta.wide { width: 110px; }
+
+  /* PIE-LIKE STATS */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .stat-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .stat-name {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: #fff;
+    line-height: 1;
+  }
+  .stat-sub { font-size: 11px; color: var(--muted); }
+
+  /* TABLE */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  thead { background: var(--surface2); }
+  th {
+    text-align: left;
+    padding: 14px 18px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    font-weight: 700;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 13px 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--text);
+    vertical-align: middle;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(124,58,237,0.05); }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .5px;
+  }
+  .badge-green { background: rgba(6,214,160,0.15); color: var(--accent2); }
+  .badge-yellow { background: rgba(255,209,102,0.15); color: var(--accent4); }
+  .badge-red { background: rgba(247,37,133,0.15); color: var(--accent3); }
+  .badge-purple { background: rgba(124,58,237,0.2); color: #b388ff; }
+
+  /* STAGE FUNNEL */
+  .funnel { display: flex; flex-direction: column; gap: 8px; }
+  .funnel-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .funnel-bar-wrap {
+    flex: 1;
+    background: var(--surface2);
+    border-radius: 6px;
+    height: 36px;
+    overflow: hidden;
+    position: relative;
+  }
+  .funnel-bar {
+    height: 100%;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .funnel-label { width: 200px; font-size: 12px; color: var(--text); flex-shrink: 0; font-weight: 500; }
+  .funnel-count { width: 80px; text-align: right; font-size: 13px; font-weight: 700; color: var(--accent4); flex-shrink: 0; }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 8px 0;
+  }
+
+  /* INSIGHT BOX */
+  .insight {
+    background: linear-gradient(135deg, rgba(124,58,237,0.08), rgba(6,214,160,0.06));
+    border: 1px solid rgba(124,58,237,0.3);
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 16px;
+  }
+  .insight-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--accent2);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .insight ul { list-style: none; }
+  .insight li {
+    padding: 6px 0;
+    font-size: 13px;
+    color: var(--text);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .insight li:last-child { border-bottom: none; }
+  .insight li::before {
+    content: '→';
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* HOUR HEATMAP */
+  .hour-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 4px;
+  }
+  .hour-cell {
+    aspect-ratio: 1;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    transition: transform .15s;
+    cursor: default;
+    position: relative;
+  }
+  .hour-cell:hover { transform: scale(1.1); z-index: 2; }
+  .hour-label { font-size: 9px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 40px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 40px;
+  }
+
+  @media (max-width: 768px) {
+    .hero { padding: 40px 20px 30px; }
+    .container { padding: 0 16px; }
+    .bar-label { width: 70px; font-size: 11px; }
+    .bar-label.wide { width: 90px; }
+    .funnel-label { width: 120px; font-size: 11px; }
+    .hour-grid { grid-template-columns: repeat(8, 1fr); }
+  }
+
+  /* ===== EDITOR STYLES ===== */
+  body.edit-mode .editable-block {
+    position: relative;
+    outline: 2px dashed rgba(124,58,237,0.0);
+    border-radius: 16px;
+    transition: outline-color .2s;
+  }
+  body.edit-mode .editable-block:hover {
+    outline-color: rgba(124,58,237,0.5);
+  }
+  .block-toolbar {
+    display: none;
+    position: absolute;
+    top: -14px;
+    right: 8px;
+    z-index: 999;
+    gap: 4px;
+    background: #1a1a2e;
+    border: 1px solid #3a3a5a;
+    border-radius: 30px;
+    padding: 4px 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+  }
+  body.edit-mode .editable-block:hover .block-toolbar { display: flex; }
+  .block-toolbar button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 2px 6px;
+    border-radius: 20px;
+    transition: background .15s;
+    color: #fff;
+    line-height: 1.4;
+  }
+  .block-toolbar button:hover { background: rgba(255,255,255,0.1); }
+  .block-toolbar .btn-edit { color: #7c3aed; }
+  .block-toolbar .btn-del { color: #f72585; }
+  .block-toolbar .btn-up, .block-toolbar .btn-dn { color: #06d6a0; font-size: 12px; }
+
+  /* floating edit toolbar */
+  #editToolbar {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #12121a;
+    border: 1px solid #3a3a5a;
+    border-radius: 50px;
+    padding: 10px 20px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    z-index: 9999;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.7);
+    font-family: 'Manrope', sans-serif;
+    white-space: nowrap;
+  }
+  #editToolbar button {
+    border: none;
+    border-radius: 30px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity .15s;
+  }
+  #editToolbar button:hover { opacity: .85; }
+  #btnToggleEdit { background: #7c3aed; color: #fff; }
+  #btnToggleEdit.active { background: #f72585; }
+  #btnSave { background: #06d6a0; color: #0a0a0f; }
+  #btnUndo { background: #2a2a3a; color: #aaa; }
+  .toolbar-label { font-size: 12px; color: #7070a0; font-family: 'Manrope',sans-serif; }
+
+  /* inline editor overlay */
+  #inlineEditor {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+  }
+  #inlineEditor.open { display: flex; }
+  #editorBox {
+    background: #12121a;
+    border: 1px solid #3a3a5a;
+    border-radius: 20px;
+    padding: 28px;
+    width: min(700px, 92vw);
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.8);
+  }
+  #editorBox h3 {
+    font-family: 'Bebas Neue',sans-serif;
+    font-size: 24px;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+  #editorTextarea {
+    flex: 1;
+    min-height: 220px;
+    max-height: 60vh;
+    background: #0a0a0f;
+    color: #e8e8f0;
+    border: 1px solid #2a2a3d;
+    border-radius: 10px;
+    padding: 14px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+    resize: vertical;
+    outline: none;
+  }
+  #editorTextarea:focus { border-color: #7c3aed; }
+  .editor-btns { display: flex; gap: 10px; justify-content: flex-end; }
+  .editor-btns button {
+    border: none; border-radius: 30px; padding: 9px 22px;
+    font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  #btnEditorSave { background: #7c3aed; color: #fff; }
+  #btnEditorCancel { background: #2a2a3a; color: #aaa; }
+
+  /* delete confirm */
+  #deleteConfirm {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 10001;
+    align-items: center;
+    justify-content: center;
+  }
+  #deleteConfirm.open { display: flex; }
+  #deleteBox {
+    background: #12121a;
+    border: 1px solid rgba(247,37,133,0.4);
+    border-radius: 20px;
+    padding: 28px 32px;
+    text-align: center;
+    font-family: 'Manrope',sans-serif;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+    max-width: 360px;
+  }
+  #deleteBox p { color: #e8e8f0; margin-bottom: 20px; line-height: 1.5; }
+  #deleteBox strong { color: #f72585; }
+  .del-btns { display: flex; gap: 10px; justify-content: center; }
+  .del-btns button { border: none; border-radius: 30px; padding: 9px 24px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  #btnDelConfirm { background: #f72585; color: #fff; }
+  #btnDelCancel { background: #2a2a3a; color: #aaa; }
+
+  /* toast */
+  #toast {
+    position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
+    background: #06d6a0; color: #0a0a0f; padding: 10px 24px;
+    border-radius: 30px; font-size: 13px; font-weight: 700;
+    font-family: 'Manrope',sans-serif; z-index: 10002;
+    opacity: 0; transition: opacity .3s; pointer-events: none;
+  }
+  #toast.show { opacity: 1; }
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-label">Маркетинговый анализ · CRM</div>
+    <h1>ОТЧЁТ<br>ПО <span>СДЕЛКАМ</span></h1>
+    <div class="hero-sub">Полный разбор воронки, источников трафика и финансовых показателей</div>
+    <div class="hero-date">📅 19 мая — 1 июня 2026 · 109 сделок</div>
+  </div>
+</div>
+
+<!-- KPI SUMMARY -->
+<div class="container">
+  <div class="section">
+    <div class="section-title"><span class="dot"></span>Ключевые показатели</div>
+    <div class="section-desc">Общая картина по всем сделкам за период</div>
+    <div class="kpi-grid">
+      <div class="kpi v1">
+        <div class="kpi-label">Всего сделок</div>
+        <div class="kpi-value">109</div>
+        <div class="kpi-note">За 14 дней (19.05–01.06)</div>
+      </div>
+      <div class="kpi v4">
+        <div class="kpi-label">Потенциальный доход</div>
+        <div class="kpi-value">35 273 <span>$</span></div>
+        <div class="kpi-note">Сумма всех сделок в воронке</div>
+      </div>
+      <div class="kpi v2">
+        <div class="kpi-label">Реальные оплаты</div>
+        <div class="kpi-value">5 400 <span>$</span></div>
+        <div class="kpi-note">Фактически оплачено клиентами</div>
+      </div>
+      <div class="kpi v3">
+        <div class="kpi-label">Выставлено счетов</div>
+        <div class="kpi-value">7 340 <span>$</span></div>
+        <div class="kpi-note">Включая частичные оплаты</div>
+      </div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi v2">
+        <div class="kpi-label">Полных оплат</div>
+        <div class="kpi-value">8</div>
+        <div class="kpi-note">7.3% от всех сделок</div>
+      </div>
+      <div class="kpi v4">
+        <div class="kpi-label">Частичных оплат</div>
+        <div class="kpi-value">5</div>
+        <div class="kpi-note">4.6% — в рассрочке / предоплата</div>
+      </div>
+      <div class="kpi v1">
+        <div class="kpi-label">Конверсия в оплату</div>
+        <div class="kpi-value">11.9 <span>%</span></div>
+        <div class="kpi-note">Полная + частичная оплата</div>
+      </div>
+      <div class="kpi v3">
+        <div class="kpi-label">Средний чек</div>
+        <div class="kpi-value">324 <span>$</span></div>
+        <div class="kpi-note">Средняя сумма сделки</div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-title">💡 Ключевые выводы по финансам</div>
+      <ul>
+        <li>Из $35 273 потенциального дохода реализовано лишь $5 400 (15.3%) — основной резерв роста находится в работе с незакрытыми сделками</li>
+        <li>В стадии «Выставлен счёт» ещё $449 ожидают оплаты — горячий pipeline для немедленного закрытия</li>
+        <li>5 сделок «Частичная оплата» на $3 445 — это клиенты с высоким намерением купить, которых можно дозакрыть на полную сумму</li>
+        <li>Средний оплаченный чек ($675) выше среднего по сделкам ($324) — платёжеспособные клиенты покупают дорогие пакеты</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- DAILY DYNAMICS -->
+  <div class="section">
+    <div class="section-title"><span class="dot" style="background:var(--accent4)"></span>Приток сделок по датам</div>
+    <div class="section-desc">Количество новых сделок и потенциальный доход за каждый день периода</div>
+
+    <div class="chart-card">
+      <div class="chart-title">📊 Количество сделок / день (пиковые даты выделены)</div>
+      <div class="bar-row">
+        <div class="bar-label">19 мая</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:52.4%;background:linear-gradient(90deg,#7c3aed,#9d5cf5)">11 сделок</div>
+        </div>
+        <div class="bar-meta">$3 443</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">20 мая</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:81%;background:linear-gradient(90deg,#5b21b6,#7c3aed)">17 сделок</div>
+        </div>
+        <div class="bar-meta">$7 284</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label" style="color:var(--accent4);font-weight:800">🔥 21 мая</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#f72585,#ff6eb4)">21 сделка — ПИКОВЫЙ ДЕНЬ</div>
+        </div>
+        <div class="bar-meta" style="color:var(--accent3);font-weight:800">$6 785</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">22 мая</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:47.6%;background:linear-gradient(90deg,#7c3aed,#9d5cf5)">10 сделок</div>
+        </div>
+        <div class="bar-meta">$2 693</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">23 мая</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:38.1%;background:linear-gradient(90deg,#1e1e3a,#3a3a6a)">8 сделок</div>
+        </div>
+        <div class="bar-meta">$1 947</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">24 мая</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:19%;background:linear-gradient(90deg,#1e1e3a,#3a3a6a)">4 сделки</div>
+        </div>
+        <div class="bar-meta">$1 896</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">25 мая</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:33.3%;background:linear-gradient(90deg,#1e1e3a,#3a3a6a)">7 сделок</div>
+        </div>
+        <div class="bar-meta">$1 646</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">26 мая</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:14.3%;background:linear-gradient(90deg,#1e1e3a,#2e2e4a)">3 сделки</div>
+        </div>
+        <div class="bar-meta">$698</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">27 мая</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:14.3%;background:linear-gradient(90deg,#1e1e3a,#2e2e4a)">3 сделки</div>
+        </div>
+        <div class="bar-meta">$998</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">28 мая</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:61.9%;background:linear-gradient(90deg,#06d6a0,#00a37a)">13 сделок</div>
+        </div>
+        <div class="bar-meta" style="color:var(--accent2)">$3 742</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">29 мая</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:9.5%;background:linear-gradient(90deg,#1e1e3a,#2e2e4a)">2 сделки</div>
+        </div>
+        <div class="bar-meta">$399</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">30 мая</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:14.3%;background:linear-gradient(90deg,#1e1e3a,#2e2e4a)">3 сделки</div>
+        </div>
+        <div class="bar-meta">$1 398</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">31 мая</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:28.6%;background:linear-gradient(90deg,#ffd166,#ffaa00)">6 сделок</div>
+        </div>
+        <div class="bar-meta">$2 045</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">01 июня</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:4.8%;background:linear-gradient(90deg,#1e1e3a,#2e2e4a)">1 сделка</div>
+        </div>
+        <div class="bar-meta">$299</div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-title">📅 Паттерны притока сделок</div>
+      <ul>
+        <li><strong>Пиковые дни:</strong> 21 мая (21 сделка) и 20 мая (17) — первые 3 дня дали 45% всех сделок. Это признак запуска или активной рекламной кампании</li>
+        <li><strong>Второй всплеск:</strong> 28 мая (13 сделок, $3 742) — очевидно, была повторная активация базы или новый поток рекламы</li>
+        <li><strong>Спад в середине:</strong> 26–27 мая — минимум активности (3 сделки/день). Рекомендуется запускать прогревы именно в эти «провальные» дни</li>
+        <li><strong>Наибольший средний чек</strong> — 30 мая ($466/сделка) и 24 мая ($474/сделка). В эти дни заходили клиенты с более высоким бюджетом</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- TRAFFIC SOURCES -->
+  <div class="section">
+    <div class="section-title"><span class="dot" style="background:var(--accent2)"></span>Источники трафика (utm_source)</div>
+    <div class="section-desc">Количество сделок, потенциал и реальные оплаты по каждому каналу</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Источник</th>
+            <th>Сделок</th>
+            <th>Доля, %</th>
+            <th>Потенциал, $</th>
+            <th>Оплачено, $</th>
+            <th>Конверсия</th>
+            <th>Статус</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>📸 insta</strong></td>
+            <td>36</td>
+            <td>33.0%</td>
+            <td>$10 626</td>
+            <td>$732</td>
+            <td>5.6%</td>
+            <td><span class="badge badge-yellow">⚠ Низкая конв.</span></td>
+          </tr>
+          <tr>
+            <td><strong>✈️ tg (канал)</strong></td>
+            <td>30</td>
+            <td>27.5%</td>
+            <td>$9 181</td>
+            <td>$2 546</td>
+            <td>20.0%</td>
+            <td><span class="badge badge-green">✅ Топ-канал</span></td>
+          </tr>
+          <tr>
+            <td><strong>🤖 tg_bot</strong></td>
+            <td>15</td>
+            <td>13.8%</td>
+            <td>$4 539</td>
+            <td>$698</td>
+            <td>13.3%</td>
+            <td><span class="badge badge-green">✅ Хорошо</span></td>
+          </tr>
+          <tr>
+            <td><strong>🎥 youtube</strong></td>
+            <td>9</td>
+            <td>8.3%</td>
+            <td>$3 293</td>
+            <td>$849</td>
+            <td>11.1%</td>
+            <td><span class="badge badge-green">✅ Хорошо</span></td>
+          </tr>
+          <tr>
+            <td><strong>💻 zoom (эфир)</strong></td>
+            <td>9</td>
+            <td>8.3%</td>
+            <td>$3 543</td>
+            <td>$425</td>
+            <td>11.1%</td>
+            <td><span class="badge badge-yellow">⚠ Средне</span></td>
+          </tr>
+          <tr>
+            <td><strong>📧 email</strong></td>
+            <td>5</td>
+            <td>4.6%</td>
+            <td>$1 945</td>
+            <td>$0</td>
+            <td>0%</td>
+            <td><span class="badge badge-red">❌ Не конв.</span></td>
+          </tr>
+          <tr>
+            <td><strong>📺 youtube_post</strong></td>
+            <td>3</td>
+            <td>2.8%</td>
+            <td>$1 248</td>
+            <td>$0</td>
+            <td>0%</td>
+            <td><span class="badge badge-red">❌ Не конв.</span></td>
+          </tr>
+          <tr>
+            <td><strong>🏷️ pl (лендинг)</strong></td>
+            <td>2</td>
+            <td>1.8%</td>
+            <td>$898</td>
+            <td>$150</td>
+            <td>50.0%</td>
+            <td><span class="badge badge-purple">⭐ Лучший ROI</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:16px">
+      <div class="chart-card">
+        <div class="chart-title">💰 Фактические оплаты по источнику ($)</div>
+        <div class="bar-row">
+          <div class="bar-label wide">tg (канал)</div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#7c3aed,#a855f7)">$2 546 · 47.1%</div>
+          </div>
+          <div class="bar-meta wide">6 оплат</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label wide">youtube</div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:33.3%;background:linear-gradient(90deg,#ef4444,#f87171)">$849 · 15.7%</div>
+          </div>
+          <div class="bar-meta wide">1 оплата</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label wide">tg_bot</div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:27.4%;background:linear-gradient(90deg,#06d6a0,#34d399)">$698 · 12.9%</div>
+          </div>
+          <div class="bar-meta wide">2 оплаты</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label wide">insta</div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:28.7%;background:linear-gradient(90deg,#e879f9,#c026d3)">$732 · 13.6%</div>
+          </div>
+          <div class="bar-meta wide">2 оплаты</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label wide">zoom</div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:16.7%;background:linear-gradient(90deg,#ffd166,#f59e0b)">$425 · 7.9%</div>
+          </div>
+          <div class="bar-meta wide">1 оплата</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label wide">pl</div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:5.9%;background:linear-gradient(90deg,#38bdf8,#0ea5e9)">$150</div>
+          </div>
+          <div class="bar-meta wide">1 оплата</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label wide">email</div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:0.5%;background:#2a2a3a">—</div>
+          </div>
+          <div class="bar-meta wide" style="color:var(--accent3)">$0</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label wide">youtube_post</div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:0.5%;background:#2a2a3a">—</div>
+          </div>
+          <div class="bar-meta wide" style="color:var(--accent3)">$0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-title">🎯 Выводы по источникам трафика</div>
+      <ul>
+        <li><strong>Telegram-канал — абсолютный лидер</strong>: 27.5% сделок и 47.1% всех оплат ($2 546). Конверсия 20% — в 4× выше, чем Instagram</li>
+        <li><strong>Instagram — главный по объёму, слабый по конверсии</strong>: 33% всех сделок, но лишь 5.6% конверсии. Нужно пересмотреть оффер или квалификацию трафика с Instagram</li>
+        <li><strong>«pl» (прямой лендинг) — лучший ROI</strong>: 50% конверсии при малом объёме. Стоит масштабировать этот канал и увеличивать трафик на него</li>
+        <li><strong>Email и YouTube-посты — 0 оплат</strong>: При 8 сделках и $3 193 потенциала — полный провал в конверсии. Нужен отдельный follow-up процесс</li>
+        <li><strong>YouTube реклама</strong>: Средний показатель (11.1%), но высокий средний чек — клиенты приходят на дорогие пакеты ($849)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- FUNNEL / STAGES -->
+  <div class="section">
+    <div class="section-title"><span class="dot" style="background:var(--accent3)"></span>Воронка продаж (стадии)</div>
+    <div class="section-desc">Распределение сделок по стадиям CRM</div>
+
+    <div class="chart-card">
+      <div class="chart-title">🔽 Текущее состояние воронки</div>
+      <div class="funnel">
+        <div class="funnel-item">
+          <div class="funnel-label">2.9 Нереализована</div>
+          <div class="funnel-bar-wrap">
+            <div class="funnel-bar" style="width:100%;background:linear-gradient(90deg,rgba(247,37,133,0.7),rgba(247,37,133,0.3))">58 сделок · 53.2% · $16 561</div>
+          </div>
+          <div class="funnel-count">58</div>
+        </div>
+        <div class="funnel-item">
+          <div class="funnel-label">2.3 Недозвон</div>
+          <div class="funnel-bar-wrap">
+            <div class="funnel-bar" style="width:25.9%;background:linear-gradient(90deg,rgba(253,126,20,0.6),rgba(253,126,20,0.25))">15</div>
+          </div>
+          <div class="funnel-count">15</div>
+        </div>
+        <div class="funnel-item">
+          <div class="funnel-label">2.4 Услуга презентована</div>
+          <div class="funnel-bar-wrap">
+            <div class="funnel-bar" style="width:19%;background:linear-gradient(90deg,rgba(255,209,102,0.6),rgba(255,209,102,0.2))">11</div>
+          </div>
+          <div class="funnel-count">11</div>
+        </div>
+        <div class="funnel-item">
+          <div class="funnel-label">2.6 Счёт оплачен ✅</div>
+          <div class="funnel-bar-wrap">
+            <div class="funnel-bar" style="width:13.8%;background:linear-gradient(90deg,rgba(6,214,160,0.8),rgba(6,214,160,0.4))">8 · $3 892</div>
+          </div>
+          <div class="funnel-count" style="color:var(--accent2)">8</div>
+        </div>
+        <div class="funnel-item">
+          <div class="funnel-label">2.1 Новый лид</div>
+          <div class="funnel-bar-wrap">
+            <div class="funnel-bar" style="width:12.1%;background:linear-gradient(90deg,rgba(124,58,237,0.6),rgba(124,58,237,0.25))">7</div>
+          </div>
+          <div class="funnel-count">7</div>
+        </div>
+        <div class="funnel-item">
+          <div class="funnel-label">Частичная оплата 💛</div>
+          <div class="funnel-bar-wrap">
+            <div class="funnel-bar" style="width:8.6%;background:linear-gradient(90deg,rgba(255,209,102,0.8),rgba(255,209,102,0.4))">5 · $3 445</div>
+          </div>
+          <div class="funnel-count" style="color:var(--accent4)">5</div>
+        </div>
+        <div class="funnel-item">
+          <div class="funnel-label">2.2 Взято в работу</div>
+          <div class="funnel-bar-wrap">
+            <div class="funnel-bar" style="width:6.9%;background:linear-gradient(90deg,rgba(56,189,248,0.6),rgba(56,189,248,0.2))">4</div>
+          </div>
+          <div class="funnel-count">4</div>
+        </div>
+        <div class="funnel-item">
+          <div class="funnel-label">2.5 Выставлен счёт 🔔</div>
+          <div class="funnel-bar-wrap">
+            <div class="funnel-bar" style="width:1.7%;background:linear-gradient(90deg,rgba(168,85,247,0.8),rgba(168,85,247,0.4))">1</div>
+          </div>
+          <div class="funnel-count" style="color:#a855f7">1</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-title">⚠️ Критические зоны воронки</div>
+      <ul>
+        <li><strong>53.2% сделок — «Нереализована»</strong>: 58 сделок на $16 561 потеряны. Необходим анализ причин отказа по каждой и сегментация по источнику</li>
+        <li><strong>15 недозвонов</strong>: $3 942 потенциала зависло из-за отсутствия контакта. Нужна автоматическая последовательность SMS/мессенджер для недозвонов</li>
+        <li><strong>11 сделок «Услуга презентована»</strong>: Клиент уже видел продукт, но не купил. Возможно нужен дополнительный стимул (бонус, дедлайн, рассрочка)</li>
+        <li><strong>1 сделка «Выставлен счёт» на $449</strong>: Срочный follow-up — клиент максимально близко к оплате</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PRODUCTS -->
+  <div class="section">
+    <div class="section-title"><span class="dot" style="background:var(--accent4)"></span>Анализ продуктов</div>
+    <div class="section-desc">Продажи по тарифным пакетам платформы</div>
+
+    <div class="stat-row">
+      <div class="stat-item">
+        <div class="stat-name">ДР Платформа 3 мес. (ранний)</div>
+        <div class="stat-num" style="color:var(--accent)">75</div>
+        <div class="stat-sub">68.8% сделок · $16 057 потенциал</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-name">ДР Платформа Год (ранний)</div>
+        <div class="stat-num" style="color:var(--accent2)">24</div>
+        <div class="stat-sub">22.0% сделок · $10 726 потенциал</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-name">ДР Платформа Вечный (ранний)</div>
+        <div class="stat-num" style="color:var(--accent4)">9</div>
+        <div class="stat-sub">8.3% сделок · $7 641 потенциал</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-name">ДР Платформа Вечный</div>
+        <div class="stat-num" style="color:var(--accent3)">1</div>
+        <div class="stat-sub">0.9% сделок · $849 потенциал</div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px" class="chart-card">
+      <div class="chart-title">💎 Ценовые сегменты сделок</div>
+      <div class="bar-row">
+        <div class="bar-label">$299 (3 мес.)</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#7c3aed,#9d5cf5)">43 сделки · 39.4%</div>
+        </div>
+        <div class="bar-meta">$12 857</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">$100 (базовый)</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:74.4%;background:linear-gradient(90deg,#4c1d95,#6d28d9)">32 сделки · 29.4%</div>
+        </div>
+        <div class="bar-meta">$3 200</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">$449 (год)</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:53.5%;background:linear-gradient(90deg,#06d6a0,#00a37a)">23 сделки · 21.1%</div>
+        </div>
+        <div class="bar-meta">$10 327</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">$849 (вечный)</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:23.3%;background:linear-gradient(90deg,#ffd166,#f59e0b)">10 сделок · 9.2%</div>
+        </div>
+        <div class="bar-meta">$8 490</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">$399</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:2.3%;background:linear-gradient(90deg,#f72585,#be185d)">1 сделка</div>
+        </div>
+        <div class="bar-meta">$399</div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-title">🎁 Выводы по продуктам</div>
+      <ul>
+        <li><strong>Тариф $299 — самый популярный</strong>: 39.4% всех сделок. Входная точка в экосистему, нужна сильная конверсия именно здесь</li>
+        <li><strong>Тариф $849 (Вечный) — максимальный потенциал</strong>: 10 сделок = $8 490. Конверсия хотя бы 2 из 10 даёт $1 698 выручки</li>
+        <li><strong>32 сделки на $100</strong>: Возможно, это пробный пакет или минимальный порог. Стоит выстроить апселл-последовательность в сторону $299/449</li>
+        <li><strong>Продукт «Год за $449»</strong>: Хороший LTV-тариф. Нужен отдельный оффер с акцентом на экономию vs. 3-месячного пакета ($299×4 = $1 196 vs $449)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- TIME OF DAY -->
+  <div class="section">
+    <div class="section-title"><span class="dot" style="background:#06d6a0"></span>Активность по часам</div>
+    <div class="section-desc">В какое время суток приходит больше всего заявок</div>
+
+    <div class="chart-card">
+      <div class="chart-title">🕐 Тепловая карта активности по часам (UTC)</div>
+      <div class="hour-grid" id="hourGrid"></div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-title">⏰ Оптимальное время для коммуникаций</div>
+      <ul>
+        <li><strong>Пиковые часы: 20:00–21:00</strong> — 26 заявок (23.9% от всех). Время вечернего просмотра контента — вечерние посевы и сторис дают максимальный эффект</li>
+        <li><strong>Утренний пик: 09:00 и 11:00</strong> — 9 и 8 заявок. Люди проверяют соцсети утром перед работой</li>
+        <li><strong>Ночные заявки (00:00–02:00): 8 штук</strong> — ночная аудитория. Авторассылки и чат-боты должны работать круглосуточно</li>
+        <li><strong>Минимум активности: 10:00–13:00</strong> — рабочее время, люди не смотрят контент. Не тратьте рекламный бюджет на эти часы</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- UTM MEDIUM -->
+  <div class="section">
+    <div class="section-title"><span class="dot" style="background:#f72585"></span>Разбивка по типу контента (utm_medium)</div>
+    <div class="section-desc">Какой формат контента привлекает больше всего сделок</div>
+
+    <div class="chart-card">
+      <div class="chart-title">📱 Тип контента → Количество сделок</div>
+      <div class="bar-row">
+        <div class="bar-label wide">insta (таргет)</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#e879f9,#a21caf)">36 сделок · 33.0%</div>
+        </div>
+        <div class="bar-meta">Instagram</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label wide">kanal (TG канал)</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:83.3%;background:linear-gradient(90deg,#7c3aed,#5b21b6)">30 сделок · 27.5%</div>
+        </div>
+        <div class="bar-meta">Telegram</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label wide">ether (эфир/zoom)</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:58.3%;background:linear-gradient(90deg,#06d6a0,#047857)">21 сделка · 19.3%</div>
+        </div>
+        <div class="bar-meta">Вебинар</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label wide">kurator</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:13.9%;background:linear-gradient(90deg,#ffd166,#b45309)">5 сделок</div>
+        </div>
+        <div class="bar-meta">Куратор</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label wide">baza</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:13.9%;background:linear-gradient(90deg,#38bdf8,#0369a1)">5 сделок</div>
+        </div>
+        <div class="bar-meta">База</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label wide">diagnostica</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:13.9%;background:linear-gradient(90deg,#f87171,#b91c1c)">5 сделок</div>
+        </div>
+        <div class="bar-meta">Диагностика</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CAMPAIGN -->
+  <div class="section">
+    <div class="section-title"><span class="dot" style="background:#ffd166"></span>Анализ кампаний (utm_campaign)</div>
+    <div class="section-desc">По каким конкретным датам/кампаниям приходят сделки</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Кампания</th>
+            <th>Сделок</th>
+            <th>Доля</th>
+            <th>Описание</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>21.05</strong></td>
+            <td>30</td>
+            <td>27.5%</td>
+            <td>Запуск/активность 21 мая — пиковый день кампании</td>
+          </tr>
+          <tr>
+            <td><strong>19.05</strong></td>
+            <td>24</td>
+            <td>22.0%</td>
+            <td>Старт продвижения 19 мая</td>
+          </tr>
+          <tr>
+            <td><strong>20.05</strong></td>
+            <td>23</td>
+            <td>21.1%</td>
+            <td>Продолжение активности 20 мая</td>
+          </tr>
+          <tr>
+            <td><strong>27.05</strong></td>
+            <td>15</td>
+            <td>13.8%</td>
+            <td>Второй запуск / ретаргет 27 мая</td>
+          </tr>
+          <tr>
+            <td><strong>28.05</strong></td>
+            <td>7</td>
+            <td>6.4%</td>
+            <td>Продолжение кампании 28 мая</td>
+          </tr>
+          <tr>
+            <td><strong>31.05</strong></td>
+            <td>3</td>
+            <td>2.8%</td>
+            <td>Финальный дожим</td>
+          </tr>
+          <tr>
+            <td><strong>tg</strong></td>
+            <td>3</td>
+            <td>2.8%</td>
+            <td>Органика в TG</td>
+          </tr>
+          <tr>
+            <td><strong>Другие</strong></td>
+            <td>4</td>
+            <td>3.7%</td>
+            <td>Разные кампании (здоровье, отношения, оффер)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="insight">
+      <div class="insight-title">📣 Выводы по кампаниям</div>
+      <ul>
+        <li><strong>Кампании 19–21 мая</strong> дали 77 сделок (70.6%) — это был основной запуск. Первые 3 дня обеспечивают 2/3 всего потока</li>
+        <li><strong>Кампания 27–28 мая</strong> реактивировала воронку (+22 сделки) — ретаргет или повторная рассылка работает эффективно на 6-7-й день</li>
+        <li><strong>Паттерн запуска:</strong> Пик → спад → повторный прогрев на 7-й день. Рекомендуется сохранить эту механику и добавить третью волну на 14-й день</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- RECOMMENDATIONS -->
+  <div class="section">
+    <div class="section-title"><span class="dot" style="background:var(--accent2)"></span>Рекомендации</div>
+    <div class="section-desc">Конкретные шаги для улучшения показателей на основе данных</div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+      <div class="chart-card" style="border-color:rgba(124,58,237,0.4)">
+        <div class="chart-title" style="color:#a855f7">🚀 Масштабирование</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+          <li style="font-size:13px;color:var(--text)">→ Удвоить бюджет на Telegram-канал: конверсия 20% — лучший показатель среди всех каналов</li>
+          <li style="font-size:13px;color:var(--text)">→ Масштабировать «pl»-источник с конверсией 50% — даже малый объём даёт высокое ROI</li>
+          <li style="font-size:13px;color:var(--text)">→ Запускать новые кампании во вторник–среду, так как понедельник-вторник пиковый приток</li>
+        </ul>
+      </div>
+      <div class="chart-card" style="border-color:rgba(6,214,160,0.4)">
+        <div class="chart-title" style="color:var(--accent2)">💸 Дозакрытие</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+          <li style="font-size:13px;color:var(--text)">→ Срочный звонок по 1 сделке «Выставлен счёт» ($449) — клиент готов платить</li>
+          <li style="font-size:13px;color:var(--text)">→ Дожимная серия для 5 «Частичных оплат» ($3 445 потенциал) — предложить рассрочку/бонус</li>
+          <li style="font-size:13px;color:var(--text)">→ Реанимация 15 недозвонов через WhatsApp/Telegram-бот в 20:00–21:00</li>
+        </ul>
+      </div>
+      <div class="chart-card" style="border-color:rgba(255,209,102,0.4)">
+        <div class="chart-title" style="color:var(--accent4)">🔧 Оптимизация</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+          <li style="font-size:13px;color:var(--text)">→ Провести аудит Instagram-трафика: 36 сделок, 5.6% конверсии — либо улучшить прогрев, либо сократить бюджет</li>
+          <li style="font-size:13px;color:var(--text)">→ Создать email-воронку специально для 5 email-заявок ($1 945 потенциала без единой оплаты)</li>
+          <li style="font-size:13px;color:var(--text)">→ Добавить третью волну ретаргета на 14-й день после запуска ($14-16 июня)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <div class="divider"></div>
+
+  <!-- PLAN vs FACT -->
+  <div class="section" id="planfact-section">
+    <div class="section-title"><span class="dot" style="background:#ffd166"></span>План vs Факт — Май 2026</div>
+    <div class="section-desc">Сравнение плановых показателей (декомпозиция) с реальными данными CRM</div>
+
+    <!-- MAIN KPI COMPARISON -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:20px">
+
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;position:relative;overflow:hidden">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#ffd166,transparent)"></div>
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:14px;font-weight:600">🎯 Оборот</div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px">
+          <div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:3px">ПЛАН</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:#fff">$30 000</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:11px;color:var(--muted);margin-bottom:3px">ФАКТ</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:#f72585">$5 400</div>
+          </div>
+        </div>
+        <div style="background:var(--surface2);border-radius:6px;height:8px;overflow:hidden;margin-bottom:8px">
+          <div style="width:18%;height:100%;background:linear-gradient(90deg,#f72585,#ff6eb4);border-radius:6px"></div>
+        </div>
+        <div style="font-size:12px;color:#f72585;font-weight:700">Выполнено 18% от плана</div>
+      </div>
+
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;position:relative;overflow:hidden">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#f72585,transparent)"></div>
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:14px;font-weight:600">💳 Платежей</div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px">
+          <div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:3px">ПЛАН</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:#fff">86</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:11px;color:var(--muted);margin-bottom:3px">ФАКТ</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:#f72585">13</div>
+          </div>
+        </div>
+        <div style="background:var(--surface2);border-radius:6px;height:8px;overflow:hidden;margin-bottom:8px">
+          <div style="width:15.1%;height:100%;background:linear-gradient(90deg,#f72585,#ff6eb4);border-radius:6px"></div>
+        </div>
+        <div style="font-size:12px;color:#f72585;font-weight:700">15.1% от плана · Недостаёт 73 платежа</div>
+      </div>
+
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;position:relative;overflow:hidden">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#7c3aed,transparent)"></div>
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:14px;font-weight:600">📋 Заявок</div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px">
+          <div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:3px">ПЛАН</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:#fff">245</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:11px;color:var(--muted);margin-bottom:3px">ФАКТ</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:#ffd166">109</div>
+          </div>
+        </div>
+        <div style="background:var(--surface2);border-radius:6px;height:8px;overflow:hidden;margin-bottom:8px">
+          <div style="width:44.5%;height:100%;background:linear-gradient(90deg,#ffd166,#f59e0b);border-radius:6px"></div>
+        </div>
+        <div style="font-size:12px;color:#ffd166;font-weight:700">44.5% от плана · Недостаёт 136 заявок</div>
+      </div>
+
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;position:relative;overflow:hidden">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#06d6a0,transparent)"></div>
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:14px;font-weight:600">🔄 Конверсия заявка→оплата</div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px">
+          <div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:3px">ПЛАН</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:#fff">35%</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:11px;color:var(--muted);margin-bottom:3px">ФАКТ</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:#f72585">11.9%</div>
+          </div>
+        </div>
+        <div style="background:var(--surface2);border-radius:6px;height:8px;overflow:hidden;margin-bottom:8px">
+          <div style="width:34%;height:100%;background:linear-gradient(90deg,#f72585,#ff6eb4);border-radius:6px"></div>
+        </div>
+        <div style="font-size:12px;color:#f72585;font-weight:700">В 2.9× ниже планового показателя</div>
+      </div>
+
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;position:relative;overflow:hidden">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#38bdf8,transparent)"></div>
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:14px;font-weight:600">💰 Средний чек</div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px">
+          <div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:3px">ПЛАН</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:#fff">$350</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:11px;color:var(--muted);margin-bottom:3px">ФАКТ</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:#06d6a0">$415</div>
+          </div>
+        </div>
+        <div style="background:var(--surface2);border-radius:6px;height:8px;overflow:hidden;margin-bottom:8px">
+          <div style="width:100%;height:100%;background:linear-gradient(90deg,#06d6a0,#34d399);border-radius:6px"></div>
+        </div>
+        <div style="font-size:12px;color:#06d6a0;font-weight:700">✅ +18.6% к плану — клиенты берут дорогие пакеты</div>
+      </div>
+
+    </div>
+
+    <!-- SOURCE TABLE PLAN vs FACT -->
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:16px">
+      <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:24px">📊 По источникам: план vs факт</div>
+      <div style="overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:13px">
+        <thead>
+          <tr style="background:var(--surface2)">
+            <th style="text-align:left;padding:12px 16px;font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);font-weight:700;border-bottom:1px solid var(--border)">Источник</th>
+            <th style="text-align:center;padding:12px 8px;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#7c3aed;font-weight:700;border-bottom:1px solid var(--border)">Заявок план</th>
+            <th style="text-align:center;padding:12px 8px;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#ffd166;font-weight:700;border-bottom:1px solid var(--border)">Заявок факт</th>
+            <th style="text-align:center;padding:12px 8px;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#7c3aed;font-weight:700;border-bottom:1px solid var(--border)">Оплат план</th>
+            <th style="text-align:center;padding:12px 8px;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#ffd166;font-weight:700;border-bottom:1px solid var(--border)">Оплат факт</th>
+            <th style="text-align:center;padding:12px 8px;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#7c3aed;font-weight:700;border-bottom:1px solid var(--border)">Конв. план</th>
+            <th style="text-align:center;padding:12px 8px;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#ffd166;font-weight:700;border-bottom:1px solid var(--border)">Конв. факт</th>
+            <th style="text-align:center;padding:12px 8px;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:700;border-bottom:1px solid var(--border)">Статус</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:12px 16px;color:var(--text);border-bottom:1px solid rgba(255,255,255,0.04)"><strong>TG-канал</strong></td>
+            <td style="text-align:center;padding:12px 8px;color:#a78bfa;border-bottom:1px solid rgba(255,255,255,0.04)">152</td>
+            <td style="text-align:center;padding:12px 8px;color:#ffd166;font-weight:700;border-bottom:1px solid rgba(255,255,255,0.04)">30</td>
+            <td style="text-align:center;padding:12px 8px;color:#a78bfa;border-bottom:1px solid rgba(255,255,255,0.04)">53</td>
+            <td style="text-align:center;padding:12px 8px;color:#ffd166;font-weight:700;border-bottom:1px solid rgba(255,255,255,0.04)">6</td>
+            <td style="text-align:center;padding:12px 8px;color:#a78bfa;border-bottom:1px solid rgba(255,255,255,0.04)">6%</td>
+            <td style="text-align:center;padding:12px 8px;color:#06d6a0;font-weight:700;border-bottom:1px solid rgba(255,255,255,0.04)">20%</td>
+            <td style="text-align:center;padding:12px 8px;border-bottom:1px solid rgba(255,255,255,0.04)"><span style="background:rgba(255,209,102,0.15);color:#ffd166;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700">⚠ Мало заявок</span></td>
+          </tr>
+          <tr>
+            <td style="padding:12px 16px;color:var(--text);border-bottom:1px solid rgba(255,255,255,0.04)"><strong>TG-бот (диагностика)</strong></td>
+            <td style="text-align:center;padding:12px 8px;color:#a78bfa;border-bottom:1px solid rgba(255,255,255,0.04)">54</td>
+            <td style="text-align:center;padding:12px 8px;color:#ffd166;font-weight:700;border-bottom:1px solid rgba(255,255,255,0.04)">15</td>
+            <td style="text-align:center;padding:12px 8px;color:#a78bfa;border-bottom:1px solid rgba(255,255,255,0.04)">19</td>
+            <td style="text-align:center;padding:12px 8px;color:#ffd166;font-weight:700;border-bottom:1px solid rgba(255,255,255,0.04)">2</td>
+            <td style="text-align:center;padding:12px 8px;color:#a78bfa;border-bottom:1px solid rgba(255,255,255,0.04)">6%</td>
+            <td style="text-align:center;padding:12px 8px;color:#ffd166;font-weight:700;border-bottom:1px solid rgba(255,255,255,0.04)">13.3%</td>
+            <td style="text-align:center;padding:12px 8px;border-bottom:1px solid rgba(255,255,255,0.04)"><span style="background:rgba(247,37,133,0.15);color:#f72585;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700">❌ Низкий охват</span></td>
+          </tr>
+          <tr>
+            <td style="padding:12px 16px;color:var(--text);border-bottom:1px solid rgba(255,255,255,0.04)"><strong>Эфиры / zoom</strong></td>
+            <td style="text-align:center;padding:12px 8px;color:#a78bfa;border-bottom:1px solid rgba(255,255,255,0.04)">39</td>
+            <td style="text-align:center;padding:12px 8px;color:#ffd166;font-weight:700;border-bottom:1px solid rgba(255,255,255,0.04)">9</td>
+            <td style="text-align:center;padding:12px 8px;color:#a78bfa;border-bottom:1px solid rgba(255,255,255,0.04)">14</td>
+            <td style="text-align:center;padding:12px 8px;color:#ffd166;font-weight:700;border-bottom:1px solid rgba(255,255,255,0.04)">1</td>
+            <td style="text-align:center;padding:12px 8px;color:#a78bfa;border-bottom:1px solid rgba(255,255,255,0.04)">11%</td>
+            <td style="text-align:center;padding:12px 8px;color:#f72585;font-weight:700;border-bottom:1px solid rgba(255,255,255,0.04)">11.1%</td>
+            <td style="text-align:center;padding:12px 8px;border-bottom:1px solid rgba(255,255,255,0.04)"><span style="background:rgba(247,37,133,0.15);color:#f72585;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700">❌ Мало заявок</span></td>
+          </tr>
+          <tr>
+            <td style="padding:12px 16px;color:var(--text);border-bottom:1px solid rgba(255,255,255,0.04)"><strong>Instagram (таргет)</strong></td>
+            <td style="text-align:center;padding:12px 8px;color:#a78bfa;border-bottom:1px solid rgba(255,255,255,0.04)">—</td>
+            <td style="text-align:center;padding:12px 8px;color:#ffd166;font-weight:700;border-bottom:1px solid rgba(255,255,255,0.04)">36</td>
+            <td style="text-align:center;padding:12px 8px;color:#a78bfa;border-bottom:1px solid rgba(255,255,255,0.04)">—</td>
+            <td style="text-align:center;padding:12px 8px;color:#ffd166;font-weight:700;border-bottom:1px solid rgba(255,255,255,0.04)">2</td>
+            <td style="text-align:center;padding:12px 8px;color:#a78bfa;border-bottom:1px solid rgba(255,255,255,0.04)">—</td>
+            <td style="text-align:center;padding:12px 8px;color:#f72585;font-weight:700;border-bottom:1px solid rgba(255,255,255,0.04)">5.6%</td>
+            <td style="text-align:center;padding:12px 8px;border-bottom:1px solid rgba(255,255,255,0.04)"><span style="background:rgba(255,209,102,0.15);color:#ffd166;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700">⚠ Не в плане</span></td>
+          </tr>
+          <tr style="background:rgba(255,255,255,0.02)">
+            <td style="padding:12px 16px;color:#fff;font-weight:700;border-top:1px solid var(--border)"><strong>ИТОГО</strong></td>
+            <td style="text-align:center;padding:12px 8px;color:#a78bfa;font-weight:700;border-top:1px solid var(--border)">245</td>
+            <td style="text-align:center;padding:12px 8px;color:#ffd166;font-weight:700;border-top:1px solid var(--border)">109</td>
+            <td style="text-align:center;padding:12px 8px;color:#a78bfa;font-weight:700;border-top:1px solid var(--border)">86</td>
+            <td style="text-align:center;padding:12px 8px;color:#f72585;font-weight:700;border-top:1px solid var(--border)">13</td>
+            <td style="text-align:center;padding:12px 8px;color:#a78bfa;font-weight:700;border-top:1px solid var(--border)">35%</td>
+            <td style="text-align:center;padding:12px 8px;color:#f72585;font-weight:700;border-top:1px solid var(--border)">11.9%</td>
+            <td style="text-align:center;padding:12px 8px;border-top:1px solid var(--border)"><span style="background:rgba(247,37,133,0.2);color:#f72585;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700">18% плана</span></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <!-- ROOT CAUSES -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:16px">
+      <div style="background:linear-gradient(135deg,rgba(247,37,133,0.08),rgba(247,37,133,0.04));border:1px solid rgba(247,37,133,0.3);border-radius:16px;padding:24px">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:3px;color:#f72585;font-weight:700;margin-bottom:16px">🔍 Причины невыполнения плана</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+          <li style="font-size:13px;color:var(--text);display:flex;gap:10px;align-items:flex-start;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.05)">
+            <span style="color:#f72585;font-weight:700;flex-shrink:0">01</span>
+            <span><strong>Катастрофически низкая конверсия:</strong> 11.9% против планового 35% — в 3 раза меньше. Главная точка потерь</span>
+          </li>
+          <li style="font-size:13px;color:var(--text);display:flex;gap:10px;align-items:flex-start;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.05)">
+            <span style="color:#f72585;font-weight:700;flex-shrink:0">02</span>
+            <span><strong>Недобор заявок:</strong> 109 из 245 (44.5%). TG-канал дал 30 заявок вместо 152 — база не активирована полностью</span>
+          </li>
+          <li style="font-size:13px;color:var(--text);display:flex;gap:10px;align-items:flex-start;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.05)">
+            <span style="color:#f72585;font-weight:700;flex-shrink:0">03</span>
+            <span><strong>53% сделок «нереализованы»:</strong> отдел продаж не дорабатывает — большинство заявок уходит без звонка или после первого касания</span>
+          </li>
+          <li style="font-size:13px;color:var(--text);display:flex;gap:10px;align-items:flex-start">
+            <span style="color:#f72585;font-weight:700;flex-shrink:0">04</span>
+            <span><strong>Эфиры недоработали:</strong> 360 зрителей по плану → только 9 заявок с zoom-эфиров. Конверсия просмотр→заявка критически низкая</span>
+          </li>
+        </ul>
+      </div>
+
+      <div style="background:linear-gradient(135deg,rgba(6,214,160,0.08),rgba(6,214,160,0.04));border:1px solid rgba(6,214,160,0.3);border-radius:16px;padding:24px">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:3px;color:#06d6a0;font-weight:700;margin-bottom:16px">✅ Что работает хорошо</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+          <li style="font-size:13px;color:var(--text);display:flex;gap:10px;align-items:flex-start;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.05)">
+            <span style="color:#06d6a0;font-weight:700;flex-shrink:0">✓</span>
+            <span><strong>Средний чек $415 vs план $350:</strong> клиенты охотно берут годовые и вечные пакеты. Это +18.6% к плановому чеку</span>
+          </li>
+          <li style="font-size:13px;color:var(--text);display:flex;gap:10px;align-items:flex-start;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.05)">
+            <span style="color:#06d6a0;font-weight:700;flex-shrink:0">✓</span>
+            <span><strong>TG-канал конверсия 20% vs план 6%:</strong> те кто попал в воронку — покупают в 3× лучше плана</span>
+          </li>
+          <li style="font-size:13px;color:var(--text);display:flex;gap:10px;align-items:flex-start;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.05)">
+            <span style="color:#06d6a0;font-weight:700;flex-shrink:0">✓</span>
+            <span><strong>Продукт «Вечный» продаётся:</strong> 5 оплат из 9 сделок — высокий LTV-сегмент реально конвертируется</span>
+          </li>
+          <li style="font-size:13px;color:var(--text);display:flex;gap:10px;align-items:flex-start">
+            <span style="color:#06d6a0;font-weight:700;flex-shrink:0">✓</span>
+            <span><strong>Повторные волны работают:</strong> 28 мая 2-я активация дала +13 заявок. Ретаргет через 7 дней эффективен</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- RECOMMENDATIONS -->
+    <div style="background:linear-gradient(135deg,rgba(124,58,237,0.1),rgba(6,214,160,0.06));border:1px solid rgba(124,58,237,0.35);border-radius:16px;padding:28px">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:3px;color:#a855f7;font-weight:700;margin-bottom:20px">🚀 Рекомендации для достижения плана $30 000</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+
+        <div>
+          <div style="font-size:12px;font-weight:700;color:#ffd166;margin-bottom:10px;text-transform:uppercase;letter-spacing:1px">🔥 Срочно (эта неделя)</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px">
+            <li style="font-size:13px;color:var(--text);display:flex;gap:8px"><span style="color:#ffd166">→</span>Позвонить всем 15 недозвонам сегодня — это ~$3 900 потенциала</li>
+            <li style="font-size:13px;color:var(--text);display:flex;gap:8px"><span style="color:#ffd166">→</span>Дожать 5 «частичных оплат» — предложить бонус за полную оплату сейчас</li>
+            <li style="font-size:13px;color:var(--text);display:flex;gap:8px"><span style="color:#ffd166">→</span>Закрыть 1 сделку «Выставлен счёт» ($449) — клиент горячий</li>
+            <li style="font-size:13px;color:var(--text);display:flex;gap:8px"><span style="color:#ffd166">→</span>Реактивировать 11 «Услуга презентована» — повторное касание с дедлайном</li>
+          </ul>
+        </div>
+
+        <div>
+          <div style="font-size:12px;font-weight:700;color:#06d6a0;margin-bottom:10px;text-transform:uppercase;letter-spacing:1px">📈 Масштабирование (2 недели)</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px">
+            <li style="font-size:13px;color:var(--text);display:flex;gap:8px"><span style="color:#06d6a0">→</span>Активировать TG-базу 2530 человек повторно — план предусматривал 152 заявки, получили 30</li>
+            <li style="font-size:13px;color:var(--text);display:flex;gap:8px"><span style="color:#06d6a0">→</span>Запустить 3-ю волну ретаргета 4–5 июня с дедлайном оффера</li>
+            <li style="font-size:13px;color:var(--text);display:flex;gap:8px"><span style="color:#06d6a0">→</span>Масштабировать Instagram — 33% заявок, нужен усиленный прогрев перед звонком</li>
+          </ul>
+        </div>
+
+        <div>
+          <div style="font-size:12px;font-weight:700;color:#a855f7;margin-bottom:10px;text-transform:uppercase;letter-spacing:1px">🎯 Конверсия (системно)</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px">
+            <li style="font-size:13px;color:var(--text);display:flex;gap:8px"><span style="color:#a855f7">→</span>Скрипт продаж пересмотреть: факт 11.9% vs план 35% — разрыв в 3× говорит о системной проблеме в отделе продаж</li>
+            <li style="font-size:13px;color:var(--text);display:flex;gap:8px"><span style="color:#a855f7">→</span>Добавить автоматическую серию прогрева после заявки (3–5 писем/сообщений)</li>
+            <li style="font-size:13px;color:var(--text);display:flex;gap:8px"><span style="color:#a855f7">→</span>Усилить оффер на «Вечный» пакет — средний чек выше, конверсия хорошая</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.08)">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;font-weight:600;text-transform:uppercase;letter-spacing:1px">📊 Сколько нужно для выполнения плана $30 000</div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <div style="background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.3);border-radius:10px;padding:10px 18px;font-size:13px;color:var(--text)">
+            Осталось собрать: <strong style="color:#f72585">$24 600</strong>
+          </div>
+          <div style="background:rgba(255,209,102,0.1);border:1px solid rgba(255,209,102,0.3);border-radius:10px;padding:10px 18px;font-size:13px;color:var(--text)">
+            При чеке $415 нужно ещё: <strong style="color:#ffd166">59 оплат</strong>
+          </div>
+          <div style="background:rgba(6,214,160,0.1);border:1px solid rgba(6,214,160,0.3);border-radius:10px;padding:10px 18px;font-size:13px;color:var(--text)">
+            При конверсии 35% нужно ещё: <strong style="color:#06d6a0">169 заявок</strong>
+          </div>
+          <div style="background:rgba(6,214,160,0.1);border:1px solid rgba(6,214,160,0.3);border-radius:10px;padding:10px 18px;font-size:13px;color:var(--text)">
+            При текущей конверсии 11.9%: <strong style="color:#06d6a0">496 заявок</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  Маркетинговый отчёт сгенерирован автоматически на основе CRM-данных · Период: 19 мая – 1 июня 2026 · 109 сделок · Все суммы в USD
+</footer>
+
+<script>
+const hourData = {
+  0:2,1:2,2:4,3:0,4:2,5:2,6:1,7:4,8:5,9:9,10:2,11:8,
+  12:2,13:3,14:6,15:4,16:4,17:5,18:6,19:5,20:15,21:11,22:3,23:4
+};
+const maxVal = Math.max(...Object.values(hourData));
+const grid = document.getElementById('hourGrid');
+for(let h=0; h<24; h++){
+  const v = hourData[h] || 0;
+  const ratio = v / maxVal;
+  const cell = document.createElement('div');
+  cell.className = 'hour-cell';
+  const r = Math.round(124 + (247-124)*ratio);
+  const g = Math.round(58 + (37-58)*ratio);
+  const b = Math.round(237 + (133-237)*ratio);
+  const alpha = 0.15 + ratio * 0.75;
+  cell.style.background = `rgba(${r},${g},${b},${alpha})`;
+  cell.style.border = `1px solid rgba(${r},${g},${b},0.3)`;
+  if(v > 0){
+    cell.innerHTML = `<span style="font-size:13px;font-weight:800;color:#fff">${v}</span><span class="hour-label">${String(h).padStart(2,'0')}:00</span>`;
+  } else {
+    cell.innerHTML = `<span style="font-size:11px;color:rgba(255,255,255,0.2)">—</span><span class="hour-label">${String(h).padStart(2,'0')}:00</span>`;
+  }
+  grid.appendChild(cell);
+}
+</script>
+
+<div id="editToolbar">
+  <span class="toolbar-label">✏️ Редактор</span>
+  <button id="btnToggleEdit">Включить режим</button>
+  <button id="btnUndo" style="display:none">↩ Отменить</button>
+  <button id="btnSave">💾 Сохранить HTML</button>
+</div>
+
+<div id="inlineEditor">
+  <div id="editorBox">
+    <h3>✏️ Редактировать блок</h3>
+    <textarea id="editorTextarea"></textarea>
+    <div class="editor-btns">
+      <button id="btnEditorCancel">Отмена</button>
+      <button id="btnEditorSave">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div id="deleteConfirm">
+  <div id="deleteBox">
+    <p>Удалить этот блок?<br><strong>Действие можно отменить кнопкой ↩</strong></p>
+    <div class="del-btns">
+      <button id="btnDelCancel">Отмена</button>
+      <button id="btnDelConfirm">🗑️ Удалить</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+  const BLOCK_SELECTORS = [
+    '.hero',
+    '.kpi-grid',
+    '.kpi',
+    '.chart-card',
+    '.insight',
+    '.table-wrap',
+    '.stat-row',
+    '.section',
+    '.funnel',
+  ];
+
+  let editMode = false;
+  let history = [];
+  let currentTarget = null;
+
+  const btnToggle = document.getElementById('btnToggleEdit');
+  const btnUndo = document.getElementById('btnUndo');
+  const btnSave = document.getElementById('btnSave');
+  const inlineEditor = document.getElementById('inlineEditor');
+  const editorTextarea = document.getElementById('editorTextarea');
+  const btnEditorSave = document.getElementById('btnEditorSave');
+  const btnEditorCancel = document.getElementById('btnEditorCancel');
+  const deleteConfirm = document.getElementById('deleteConfirm');
+  const btnDelConfirm = document.getElementById('btnDelConfirm');
+  const btnDelCancel = document.getElementById('btnDelCancel');
+  const toast = document.getElementById('toast');
+
+  function showToast(msg, color='#06d6a0') {
+    toast.textContent = msg;
+    toast.style.background = color;
+    toast.style.color = color === '#06d6a0' ? '#0a0a0f' : '#fff';
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  function addToolbar(el) {
+    if (el.querySelector(':scope > .block-toolbar')) return;
+    const tb = document.createElement('div');
+    tb.className = 'block-toolbar';
+    tb.innerHTML = `
+      <button class="btn-up" title="Вверх">▲</button>
+      <button class="btn-dn" title="Вниз">▼</button>
+      <button class="btn-edit" title="Редактировать">✏️ Изменить</button>
+      <button class="btn-del" title="Удалить">🗑️ Удалить</button>
+    `;
+    el.style.position = 'relative';
+    el.prepend(tb);
+
+    tb.querySelector('.btn-edit').onclick = (e) => { e.stopPropagation(); openEditor(el); };
+    tb.querySelector('.btn-del').onclick = (e) => { e.stopPropagation(); openDeleteConfirm(el); };
+    tb.querySelector('.btn-up').onclick = (e) => {
+      e.stopPropagation();
+      const prev = el.previousElementSibling;
+      if (prev) { saveHistory(); el.parentNode.insertBefore(el, prev); showToast('Блок перемещён вверх'); }
+    };
+    tb.querySelector('.btn-dn').onclick = (e) => {
+      e.stopPropagation();
+      const next = el.nextElementSibling;
+      if (next) { saveHistory(); el.parentNode.insertBefore(next, el); showToast('Блок перемещён вниз'); }
+    };
+  }
+
+  function removeToolbars() {
+    document.querySelectorAll('.block-toolbar').forEach(tb => tb.remove());
+    document.querySelectorAll('.editable-block').forEach(el => {
+      el.classList.remove('editable-block');
+    });
+  }
+
+  function enableEditMode() {
+    editMode = true;
+    document.body.classList.add('edit-mode');
+    btnToggle.textContent = '🔴 Выключить режим';
+    btnToggle.classList.add('active');
+    btnUndo.style.display = 'inline-block';
+
+    // Mark top-level meaningful blocks
+    const seen = new Set();
+    BLOCK_SELECTORS.forEach(sel => {
+      document.querySelectorAll(sel).forEach(el => {
+        if (!seen.has(el) && !el.closest('#editToolbar') && !el.closest('#inlineEditor') && !el.closest('#deleteConfirm')) {
+          seen.add(el);
+          el.classList.add('editable-block');
+          addToolbar(el);
+        }
+      });
+    });
+    showToast('Режим редактирования включён');
+  }
+
+  function disableEditMode() {
+    editMode = false;
+    document.body.classList.remove('edit-mode');
+    btnToggle.textContent = 'Включить режим';
+    btnToggle.classList.remove('active');
+    btnUndo.style.display = 'none';
+    removeToolbars();
+    showToast('Режим редактирования выключён');
+  }
+
+  btnToggle.onclick = () => { editMode ? disableEditMode() : enableEditMode(); };
+
+  function saveHistory() {
+    history.push(document.body.innerHTML);
+    if (history.length > 20) history.shift();
+  }
+
+  btnUndo.onclick = () => {
+    if (!history.length) { showToast('Нечего отменять', '#f72585'); return; }
+    const prev = history.pop();
+    document.body.innerHTML = prev;
+    reattachUI();
+    enableEditMode();
+    showToast('↩ Отменено');
+  };
+
+  function reattachUI() {
+    // Re-get elements after innerHTML replace
+    document.getElementById('btnToggleEdit').onclick = () => { editMode ? disableEditMode() : enableEditMode(); };
+    document.getElementById('btnUndo').onclick = btnUndo.onclick;
+    document.getElementById('btnSave').onclick = doSave;
+    document.getElementById('btnEditorSave').onclick = doEditorSave;
+    document.getElementById('btnEditorCancel').onclick = closeEditor;
+    document.getElementById('btnDelConfirm').onclick = doDelete;
+    document.getElementById('btnDelCancel').onclick = closeDeleteConfirm;
+  }
+
+  // EDITOR
+  function openEditor(el) {
+    currentTarget = el;
+    // Remove toolbar temporarily for clean HTML
+    const tb = el.querySelector(':scope > .block-toolbar');
+    if (tb) tb.style.display = 'none';
+    editorTextarea.value = el.innerHTML
+      .replace(/<div class="block-toolbar"[\s\S]*?<\/div>/g, '')
+      .trim();
+    if (tb) tb.style.display = '';
+    inlineEditor.classList.add('open');
+    setTimeout(() => editorTextarea.focus(), 50);
+  }
+
+  function closeEditor() { inlineEditor.classList.remove('open'); currentTarget = null; }
+
+  function doEditorSave() {
+    if (!currentTarget) return;
+    saveHistory();
+    const tb = currentTarget.querySelector(':scope > .block-toolbar');
+    const tbHTML = tb ? tb.outerHTML : '';
+    currentTarget.innerHTML = tbHTML + editorTextarea.value;
+    // Re-add toolbar events
+    const newTb = currentTarget.querySelector(':scope > .block-toolbar');
+    if (newTb) {
+      newTb.querySelector('.btn-edit').onclick = (e) => { e.stopPropagation(); openEditor(currentTarget); };
+      newTb.querySelector('.btn-del').onclick = (e) => { e.stopPropagation(); openDeleteConfirm(currentTarget); };
+      newTb.querySelector('.btn-up').onclick = (e) => {
+        e.stopPropagation();
+        const prev = currentTarget.previousElementSibling;
+        if (prev) { saveHistory(); currentTarget.parentNode.insertBefore(currentTarget, prev); showToast('Перемещён вверх'); }
+      };
+      newTb.querySelector('.btn-dn').onclick = (e) => {
+        e.stopPropagation();
+        const next = currentTarget.nextElementSibling;
+        if (next) { saveHistory(); currentTarget.parentNode.insertBefore(next, currentTarget); showToast('Перемещён вниз'); }
+      };
+    }
+    closeEditor();
+    showToast('✅ Блок сохранён');
+  }
+
+  btnEditorSave.onclick = doEditorSave;
+  btnEditorCancel.onclick = closeEditor;
+
+  // DELETE
+  function openDeleteConfirm(el) { currentTarget = el; deleteConfirm.classList.add('open'); }
+  function closeDeleteConfirm() { deleteConfirm.classList.remove('open'); currentTarget = null; }
+
+  function doDelete() {
+    if (!currentTarget) return;
+    saveHistory();
+    currentTarget.style.transition = 'opacity .3s, transform .3s';
+    currentTarget.style.opacity = '0';
+    currentTarget.style.transform = 'scale(0.95)';
+    setTimeout(() => { currentTarget.remove(); currentTarget = null; }, 300);
+    closeDeleteConfirm();
+    showToast('🗑️ Блок удалён', '#f72585');
+  }
+
+  btnDelConfirm.onclick = doDelete;
+  btnDelCancel.onclick = closeDeleteConfirm;
+
+  // SAVE HTML
+  function doSave() {
+    // Clean toolbars before saving
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelectorAll('.block-toolbar').forEach(tb => tb.remove());
+    clone.querySelectorAll('.editable-block').forEach(el => el.classList.remove('editable-block'));
+    clone.body.classList.remove('edit-mode');
+    const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+    const blob = new Blob([html], {type: 'text/html'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'marketing_report_edited.html';
+    a.click();
+    showToast('💾 HTML сохранён!');
+  }
+
+  btnSave.onclick = doSave;
+
+  // Close modals on backdrop click
+  inlineEditor.onclick = (e) => { if(e.target === inlineEditor) closeEditor(); };
+  deleteConfirm.onclick = (e) => { if(e.target === deleteConfirm) closeDeleteConfirm(); };
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeEditor(); closeDeleteConfirm(); }
+    if ((e.ctrlKey||e.metaKey) && e.key==='z' && editMode) { btnUndo.click(); e.preventDefault(); }
+    if ((e.ctrlKey||e.metaKey) && e.key==='s') { doSave(); e.preventDefault(); }
+  });
+})();
+</script>
+
+</body>
+</html>
